@@ -1,11 +1,14 @@
+import latest from 'virtual:youtube-videos'
 import mole from '../assets/img/video-mole-7gb.png'
 import setup from '../assets/img/setup.jpg'
 import mint from '../assets/img/video-mint.png'
 import linuxBr from '../assets/img/video-linux-br.jpg'
 import { YOUTUBE_VIDEOS } from './links.js'
 
+// Os vídeos vêm do canal, buscados no build por plugins/youtube-videos.js.
+// A lista abaixo é a reserva, usada só quando o YouTube não responde.
 // position: parte da imagem que aparece no recorte 16:9
-export const featuredVideo = {
+const fallbackFeatured = {
   url: YOUTUBE_VIDEOS,
   image: mole,
   alt: 'Resultado do Mole no terminal: 7,18 GB removidos',
@@ -15,7 +18,7 @@ export const featuredVideo = {
   text: 'CleanMyMac pago x Mole open source: instalei, rodei a limpeza no terminal e mostrei quanto espaço voltou de verdade.',
 }
 
-export const videos = [
+const fallbackVideos = [
   {
     url: YOUTUBE_VIDEOS,
     image: setup,
@@ -41,3 +44,5 @@ export const videos = [
     title: 'Mais um Linux brasileiro',
   },
 ]
+
+export const [featuredVideo, ...videos] = latest.length ? latest : [fallbackFeatured, ...fallbackVideos]

@@ -12,6 +12,7 @@ public/favicon.svg    ícone da aba
 src/App.jsx           ordem das seções
 src/components/       um componente por seção, mais os reutilizáveis
 src/data/             conteúdo: vídeos, setup, temas e links
+plugins/              busca dos últimos vídeos do canal no build
 src/hooks/            animação de rolagem e links com âncora
 src/assets/img/       fotos do setup e capas dos vídeos
 src/styles.css        cores, layout, animações e ajustes para celular
@@ -48,7 +49,8 @@ Na Vercel, Netlify ou Cloudflare Pages, importe o repositório com o comando `np
 ## Editando
 
 - **Cor de destaque:** `--accent-rgb` e `--accent-hover`, no topo de `src/styles.css` (o favicon tem a cor própria em `public/favicon.svg`).
-- **Vídeos:** `src/data/videos.js`. Coloque a capa em `src/assets/img/` e importe no topo do arquivo.
+- **Vídeos:** automáticos. O build busca os 4 últimos vídeos longos do canal (sem Shorts e lives), e o workflow roda de hora em hora. As palavras que definem as tags ficam em `plugins/youtube-videos.js`. A lista de `src/data/videos.js` é só a reserva para quando o YouTube não responde.
+  - Se o repositório ficar 60 dias sem atividade, o GitHub desativa o agendamento. Reative na aba **Actions**.
 - **Itens do setup:** `src/data/setup.js`, com foto, nome, descrição e link de afiliado do Mercado Livre.
 - **Temas:** `src/data/topics.js`.
 - **E-mail, YouTube e GitHub:** `src/data/links.js`.

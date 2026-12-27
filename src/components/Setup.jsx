@@ -31,7 +31,7 @@ export default function Setup() {
         <img
           loading="lazy"
           src={setupPhoto}
-          alt="Mesa do 500 Lab com monitor ultrawide, tela portátil e teclado azul e amarelo"
+          alt="Mesa do 500 Lab com monitor ultrawide, tela portátil, MacBook, notebook, microfone e teclado azul e amarelo"
           className="setup-photo rv"
         />
         <div className="grid">

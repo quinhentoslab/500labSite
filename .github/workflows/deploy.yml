@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *' # de hora em hora, para pegar vídeos novos do canal
 
 permissions:
   contents: read
@@ -28,6 +30,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          # No agendado, se o YouTube falhar, o build para e o site atual continua no ar
+          REQUIRE_YOUTUBE: ${{ github.event_name == 'schedule' }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

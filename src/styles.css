@@ -142,7 +142,7 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-famil
 
 /* Setup */
 .setup-intro{font-size:18px;line-height:1.6;color:var(--text-3);max-width:720px}
-.setup-photo{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:20px;border:1px solid var(--line-card)}
+.setup-photo{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px;border:1px solid var(--line-card)}
 .disclaimer{font-size:14px;line-height:1.6;color:var(--text-muted)}
 
 /* Contato */

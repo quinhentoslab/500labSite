@@ -6,6 +6,7 @@ const sections = [
   { id: 'videos', label: 'Vídeos' },
   { id: 'temas', label: 'Temas' },
   { id: 'setup', label: 'Setup' },
+  { id: 'wallpapers', label: 'Wallpapers' },
   { id: 'contato', label: 'Contato' },
   { id: 'sobre', label: 'Sobre' },
 ]

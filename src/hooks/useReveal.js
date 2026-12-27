@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 
 // Revela os elementos .rv ao rolar nos navegadores sem animation-timeline.
-// Nos demais, o CSS cuida disso sozinho.
-export function useReveal() {
+// Nos demais, o CSS cuida disso sozinho. Roda de novo a cada troca de página.
+export function useReveal(page) {
   useEffect(() => {
     if (CSS.supports('animation-timeline: view()')) return
 
@@ -18,5 +18,5 @@ export function useReveal() {
     )
     document.querySelectorAll('.rv').forEach((el) => observer.observe(el))
     return () => observer.disconnect()
-  }, [])
+  }, [page])
 }

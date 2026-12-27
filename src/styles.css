@@ -4,7 +4,7 @@
   --accent:rgb(var(--accent-rgb));
   --accent-hover:#D4FF7A;
   --bg:#0E1116;
-  --bg-band:#11151B;
+  --bg-band:rgba(22,27,34,.45);
   --surface:#161B22;
   --surface-2:#151A21;
   --line:#1F2530;
@@ -22,6 +22,12 @@
 /* Base (:where mantém a especificidade em zero, para as classes vencerem) */
 html{scroll-behavior:smooth}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--sans)}
+/* Fundo em degradê: fica parado enquanto a página rola */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(ellipse 60% 55% at 92% 0%,rgba(var(--accent-rgb),.15),transparent 70%),
+  radial-gradient(ellipse 60% 70% at 0% 25%,rgba(38,132,255,.20),transparent 70%),
+  radial-gradient(ellipse 65% 60% at 100% 90%,rgba(136,76,255,.20),transparent 70%),
+  radial-gradient(ellipse 55% 45% at 20% 105%,rgba(0,190,165,.17),transparent 70%)}
 :where(h1,h2,h3,p){margin:0}
 :where(a){color:var(--accent)}
 :where(a:hover){color:var(--accent-hover)}
@@ -144,6 +150,18 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-famil
 .setup-intro{font-size:18px;line-height:1.6;color:var(--text-3);max-width:720px}
 .setup-photo{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px;border:1px solid var(--line-card)}
 .disclaimer{font-size:14px;line-height:1.6;color:var(--text-muted)}
+
+/* Wallpapers */
+.grid-wallpapers{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:24px}
+.wallpapers-page{min-height:70vh}
+.wallpaper{padding:14px 14px 18px}
+.wallpaper .zoom{display:block}
+.wallpaper .zoom img{display:block}
+.wallpaper-info{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 4px 0}
+.wallpaper-info h3{line-height:1.25;margin-bottom:6px}
+.wallpaper .btn{flex:none;font-size:15px;padding:11px 16px}
+.card .btn svg{transform:none}
+.wallpapers-teaser .btn{align-self:flex-start}
 
 /* Contato */
 .contact{background:var(--surface);border:1px solid var(--line-card);border-radius:22px;padding:48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 48px;transition:border-color .3s}

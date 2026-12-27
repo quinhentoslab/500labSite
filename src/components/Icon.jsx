@@ -16,6 +16,7 @@ const icons = {
     </>
   ),
   play: <path d="M8 5v14l11-7z" fill="currentColor" stroke="none" />,
+  download: <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />,
   external: <path d="M7 17L17 7M9 7h8v8" />,
   mail: <><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="M3.5 6.5l8.5 6.5 8.5-6.5" /></>,
 }

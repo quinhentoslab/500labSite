@@ -3,7 +3,7 @@ import cover from '../assets/img/guia-linux.jpg'
 // O PDF não fica no site: quem entrega é a plataforma de venda, depois do pagamento.
 export const guide = {
   // Link de pagamento da plataforma. Vazio, o botão mostra "Em breve".
-  checkoutUrl: '',
+  checkoutUrl: 'https://go.hotmart.com/U109244379C',
   // Exemplo: 'R$ 9,90'. Vazio, o preço não aparece. Use o mesmo valor da plataforma.
   price: '',
   image: cover,

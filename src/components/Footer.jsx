@@ -1,4 +1,5 @@
 import ExternalLink from './ExternalLink.jsx'
+import Logo from './Logo.jsx'
 import { GITHUB, YOUTUBE } from '../data/links.js'
 
 export default function Footer() {
@@ -6,8 +7,7 @@ export default function Footer() {
     <footer className="bordered">
       <div className="footer">
         <div className="logo logo-sm">
-          <span className="logo-500">500</span>
-          <span className="logo-lab">LAB</span>
+          <Logo />
         </div>
         <div className="footer-links">
           <ExternalLink href={YOUTUBE}>YouTube</ExternalLink>

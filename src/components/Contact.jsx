@@ -9,7 +9,7 @@ export default function Contact() {
         <div className="contact rv">
           <SectionHeading
             className="contact-text"
-            label="// contato profissional"
+            label="Contato profissional"
             title="Parcerias, publicidade e projetos."
           >
             <p>Para assuntos comerciais, fale comigo por e-mail.</p>

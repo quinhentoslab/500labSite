@@ -5,7 +5,7 @@ export default function WallpapersTeaser() {
   return (
     <section className="bordered">
       <div className="container wallpapers-teaser">
-        <SectionHeading label="// wallpapers" title="Deixe seu sistema com a cara do meu">
+        <SectionHeading label="Wallpapers" title="Deixe seu sistema com a cara do meu">
           <p className="setup-intro">
             Os papéis de parede que eu uso no meu sistema, liberados para você baixar.
           </p>

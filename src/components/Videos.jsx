@@ -38,10 +38,10 @@ function VideoCard({ url, image, alt, position, tag, title }) {
 export default function Videos() {
   return (
     <section id="videos" className="container">
-      <SectionHeading label="// último vídeo" title="Acabou de sair do laboratório" />
+      <SectionHeading label="Último vídeo" title="Acabou de sair do laboratório" />
       <FeaturedVideo {...featuredVideo} />
       <div className="more-videos">
-        <SectionHeading small label="// mais vídeos" title="Continue no laboratório" />
+        <SectionHeading small label="Mais vídeos" title="Continue no laboratório" />
         <ExternalLink href={YOUTUBE_VIDEOS} className="btn btn-o">Ver todos no YouTube</ExternalLink>
       </div>
       <div className="grid grid-videos">

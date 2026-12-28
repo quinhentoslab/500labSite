@@ -23,7 +23,7 @@ export default function Setup() {
   return (
     <section id="setup" className="band">
       <div className="container">
-        <SectionHeading label="// meu setup" title="Onde os testes acontecem">
+        <SectionHeading label="Meu setup" title="Onde os testes acontecem">
           <p className="setup-intro">
             Tudo o que eu uso no dia a dia para testar e gravar os vídeos do canal.
           </p>

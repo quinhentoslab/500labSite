@@ -1,32 +1,38 @@
-import ExternalLink from './ExternalLink.jsx'
 import Icon from './Icon.jsx'
-import { YOUTUBE_SUBSCRIBE } from '../data/links.js'
+import Logo from './Logo.jsx'
+import ThemeToggle from './ThemeToggle.jsx'
 
 const sections = [
   { id: 'videos', label: 'Vídeos' },
-  { id: 'temas', label: 'Temas' },
   { id: 'setup', label: 'Setup' },
   { id: 'wallpapers', label: 'Wallpapers' },
   { id: 'contato', label: 'Contato' },
-  { id: 'sobre', label: 'Sobre' },
 ]
 
-export default function Header() {
+export default function Header({ theme, toggleTheme, openTerminal }) {
   return (
     <header className="header">
       <nav className="nav">
         <a href="#inicio" className="logo">
-          <span className="logo-500">500</span>
-          <span className="logo-lab">LAB</span>
+          <Logo />
         </a>
         <div className="nav-links">
           {sections.map(({ id, label }) => (
             <a key={id} href={`#${id}`} className="nl">{label}</a>
           ))}
-          <ExternalLink href={YOUTUBE_SUBSCRIBE} className="btn btn-primary">
-            <Icon name="youtube" strokeWidth={2.4} />
-            Inscreva-se
-          </ExternalLink>
+        </div>
+        <div className="nav-actions">
+          <button
+            type="button"
+            className="btn btn-o btn-icon"
+            onClick={openTerminal}
+            aria-haspopup="dialog"
+            aria-label="Abrir terminal"
+            title="Abrir terminal"
+          >
+            <Icon name="terminal" size={20} />
+          </button>
+          <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
         </div>
       </nav>
     </header>

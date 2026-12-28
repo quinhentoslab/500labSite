@@ -28,7 +28,7 @@ function WallpaperCard({ file, image, alt, name, resolution, size }) {
 export default function Wallpapers() {
   return (
     <section className="container wallpapers-page">
-      <SectionHeading className="a-up" label="// wallpapers" title="Os papéis de parede que eu uso">
+      <SectionHeading className="a-up" label="Wallpapers" title="Os papéis de parede que eu uso">
         <p className="setup-intro">
           São os mesmos que aparecem no meu sistema nos vídeos. Escolha o seu e baixe de graça, na
           resolução original.

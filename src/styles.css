@@ -32,6 +32,7 @@
   --bg-band:rgba(255,255,255,.65);
   --bg-header:rgba(247,250,240,.88);
   --glow:rgba(185,255,0,.22);
+  --card-light:rgba(185,255,0,.2);
   --grid-line:rgba(10,15,18,.06);
   --surface:#fff;
   --surface-2:#F3F7E8;
@@ -60,6 +61,7 @@
   --bg-band:rgba(18,24,28,.6);
   --bg-header:rgba(10,15,18,.85);
   --glow:rgba(185,255,0,.09);
+  --card-light:rgba(185,255,0,.12);
   --grid-line:rgba(255,255,255,.045);
   --surface:#20272B;
   --surface-2:#12181B;
@@ -88,6 +90,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .glow{position:absolute;width:90vmax;height:90vmax;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent)}
 .glow-a{right:-35vmax;top:-45vmax;animation:glow-a 24s ease-in-out infinite alternate}
 .glow-b{left:-45vmax;bottom:-45vmax;animation:glow-b 30s ease-in-out infinite alternate}
+/* Luz do cursor: um círculo com o quadriculado aceso. O filho anda ao contrário para as linhas ficarem no lugar */
+.cursor-light{--r:260px;position:absolute;left:0;top:0;width:calc(var(--r)*2);height:calc(var(--r)*2);overflow:hidden;opacity:0;transition:opacity .4s;transform:translate(calc(var(--mx,0px) - var(--r)),calc(var(--my,0px) - var(--r)));background:radial-gradient(closest-side,var(--glow),transparent);-webkit-mask:radial-gradient(closest-side,#000,transparent);mask:radial-gradient(closest-side,#000,transparent)}
+.cursor-light>div{width:100vw;height:100vh;transform:translate(calc(var(--r) - var(--mx,0px)),calc(var(--r) - var(--my,0px)));background:
+  linear-gradient(var(--accent-line) 1px,transparent 1px) 0 0/72px 72px,
+  linear-gradient(90deg,var(--accent-line) 1px,transparent 1px) 0 0/72px 72px}
+.cell{position:absolute;left:1px;top:1px;width:71px;height:71px;opacity:0;background:var(--accent-soft)}
 .pulse{position:absolute;opacity:.75}
 .pulse-y{left:calc(var(--line)*72px);top:0;width:1px;height:160px;background:linear-gradient(transparent,var(--accent-line));transform:translateY(-160px);animation:pulse-y linear infinite}
 .pulse-x{top:calc(var(--line)*72px);left:0;width:160px;height:1px;background:linear-gradient(90deg,transparent,var(--accent-line));transform:translateX(-160px);animation:pulse-x linear infinite}
@@ -119,7 +127,7 @@ main{overflow-x:clip} /* o brilho do terminal passa da borda da tela */
 .title-sm{font-size:clamp(26px,3vw,34px)}
 
 /* Botões */
-.btn{--radius:99px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border:1px solid transparent;border-radius:var(--radius);font-family:inherit;font-weight:600;font-size:16px;line-height:1.25;text-decoration:none;transition:background-color .2s,border-color .2s,color .2s}
+.btn{--radius:99px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border:1px solid transparent;border-radius:var(--radius);font-family:inherit;font-weight:600;font-size:16px;line-height:1.25;text-decoration:none;translate:var(--bx,0) var(--by,0);transition:background-color .2s,border-color .2s,color .2s,translate .2s ease-out}
 .btn:focus-visible{outline:3px solid var(--focus);outline-offset:0;border-radius:var(--radius)}
 .btn-primary{color:var(--on-primary);background:var(--primary)}
 .btn-primary:hover,.feat:hover .btn-primary{color:var(--on-primary);background:var(--primary-hover)}
@@ -163,6 +171,12 @@ main{overflow-x:clip} /* o brilho do terminal passa da borda da tela */
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
 .hero-actions .btn{font-size:17px;padding:14px 24px}
 .hero-actions .btn-cta{padding-right:14px}
+
+/* Número de inscritos */
+.subscribers{display:flex;align-items:center;gap:12px;color:var(--text-2);text-decoration:none;font-size:17px}
+.subscribers-icon{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:var(--radius);color:var(--accent);background:var(--accent-soft)}
+.subscribers strong{font-size:32px;font-weight:700;line-height:1;letter-spacing:-.5px;color:var(--accent)}
+.subscribers:hover span:last-child{color:var(--text);text-decoration:underline;text-underline-offset:4px}
 
 /* Moldura de seleção, com as alças nos cantos */
 .selection{padding:12px 20px;font-size:17px;font-weight:600;border:1px solid var(--line-strong);background:
@@ -239,9 +253,16 @@ main{overflow-x:clip} /* o brilho do terminal passa da borda da tela */
 .tl:nth-child(8){animation-delay:4.5s}
 .cursor{display:inline-block;width:.6em;height:1.15em;vertical-align:-.2em;background:var(--accent);animation:blink 1s step-end infinite}
 
-/* Inclinação 3D sob o mouse: --rx e --ry vêm de hooks/useTilt.js */
+/* Inclinação 3D sob o mouse: --rx e --ry vêm de hooks/useMouseEffects.js */
 .card,.vcard,.feat,.guide-cover{--tilt:14deg;transform:perspective(1000px) rotateX(calc(var(--rx,0)*var(--tilt))) rotateY(calc(var(--ry,0)*var(--tilt)));transition:transform .25s ease-out,border-color .28s,box-shadow .28s}
 .feat{--tilt:5deg}
+
+/* Luz dentro do cartão, na posição do mouse (--lx, --ly) */
+.card,.feat,.guide,.contact{position:relative}
+@media (hover: hover){
+  .card::after,.feat::after,.guide::after,.contact::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(320px circle at var(--lx,50%) var(--ly,50%),var(--card-light),transparent)}
+  .card:hover::after,.feat:hover::after,.guide:hover::after,.contact:hover::after{opacity:1}
+}
 
 /* Cartões (temas e setup) */
 .card{background:linear-gradient(160deg,var(--surface),var(--surface-2));transform-style:preserve-3d;border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}

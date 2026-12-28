@@ -26,6 +26,9 @@ export default function Background() {
     <div className="background" aria-hidden="true">
       <div className="glow glow-a" />
       <div className="glow glow-b" />
+      {/* Efeitos do mouse, movidos por hooks/useMouseEffects.js */}
+      <div className="cursor-light"><div /></div>
+      {Array.from({ length: 12 }, (_, i) => <span key={`cell${i}`} className="cell" />)}
       {pulses.map(({ axis, line, time, delay }) => (
         <span
           key={axis + line}

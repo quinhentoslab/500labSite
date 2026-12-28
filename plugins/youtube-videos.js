@@ -1,4 +1,4 @@
-// Busca os últimos vídeos do canal durante o build e os entrega em 'virtual:youtube-videos'.
+// Busca os últimos vídeos e o número de inscritos do canal durante o build e os entrega em 'virtual:youtube-videos'.
 // O navegador não consegue ler o feed do YouTube direto (CORS), por isso a busca é feita aqui.
 
 const CHANNEL_ID = 'UC0rxiKU8inRWfUNsoJmjCWA'
@@ -100,6 +100,22 @@ async function fetchVideos() {
   throw new Error(errors.join('\n'))
 }
 
+// O número de inscritos não vem no feed: é lido da página pública do canal, já arredondado
+// pelo YouTube (ex.: "114 inscritos", "1,23 mil inscritos", "1 mi de inscritos").
+export const parseSubscribers = (html) =>
+  html.match(/"([\d.,]+(?:\s(?:mil|mi|bi))?)(?:\sde)?\sinscritos?\b/)?.[1].replace(/\s/g, ' ') ?? ''
+
+async function fetchSubscribers() {
+  const response = await fetch(`https://www.youtube.com/channel/${CHANNEL_ID}?hl=pt-BR`, {
+    headers: { 'Accept-Language': 'pt-BR' },
+    signal: AbortSignal.timeout(TIMEOUT),
+  })
+  if (!response.ok) throw new Error(`HTTP ${response.status}`)
+  const subscribers = parseSubscribers(await response.text())
+  if (!subscribers) throw new Error('número não encontrado na página do canal')
+  return subscribers
+}
+
 export default function youtubeVideos() {
   const name = 'virtual:youtube-videos'
   const resolved = `\0${name}`
@@ -108,6 +124,11 @@ export default function youtubeVideos() {
     resolveId: (id) => (id === name ? resolved : undefined),
     async load(id) {
       if (id !== resolved) return
+      // Sem o número, o site só esconde o contador; isso nunca interrompe a publicação
+      const subscribersRequest = fetchSubscribers().catch((error) => {
+        this.warn(`Número de inscritos indisponível, o contador não vai aparecer: ${error.message}`)
+        return ''
+      })
       let videos = []
       try {
         videos = await fetchVideos()
@@ -116,7 +137,8 @@ export default function youtubeVideos() {
         if (process.env.REQUIRE_YOUTUBE === 'true') throw error
         this.warn(`YouTube indisponível, usando a lista reserva de src/data/videos.js\n${error.message}`)
       }
-      return `export default ${JSON.stringify(videos)}`
+      const subscribers = await subscribersRequest
+      return `export default ${JSON.stringify(videos)}\nexport const subscribers = ${JSON.stringify(subscribers)}`
     },
   }
 }

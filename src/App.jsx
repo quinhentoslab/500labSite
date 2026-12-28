@@ -15,7 +15,7 @@ import Footer from './components/Footer.jsx'
 import Shell from './components/Shell.jsx'
 import { useReveal } from './hooks/useReveal.js'
 import { useTheme } from './hooks/useTheme.js'
-import { useTilt } from './hooks/useTilt.js'
+import { useMouseEffects } from './hooks/useMouseEffects.js'
 import { usePage } from './hooks/usePage.js'
 
 export default function App() {
@@ -23,7 +23,7 @@ export default function App() {
   const themeState = useTheme()
   const shell = useRef(null)
   useReveal(page)
-  useTilt()
+  useMouseEffects()
 
   return (
     <>

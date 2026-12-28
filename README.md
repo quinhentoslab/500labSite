@@ -13,7 +13,7 @@ src/App.jsx           ordem das seções
 src/components/       um componente por seção, mais os reutilizáveis
 src/data/             conteúdo: vídeos, setup, temas e links
 plugins/              busca dos últimos vídeos do canal no build
-src/hooks/            animação de rolagem, troca de página, tema claro/escuro e efeito 3D do mouse
+src/hooks/            animação de rolagem, troca de página, tema claro/escuro e efeitos do mouse
 src/shell/            pastas e comandos do terminal interativo
 src/assets/img/       fotos do setup e capas dos vídeos
 src/styles.css        cores, layout, animações e ajustes para celular
@@ -51,10 +51,11 @@ Na Vercel, Netlify ou Cloudflare Pages, importe o repositório com o comando `np
 
 - **Cores:** no topo de `src/styles.css`. O verde-limão (`--lime*`) vale para os dois temas; os blocos "Tema claro" e "Tema escuro" definem o resto.
 - **Logo:** o frasco está em `src/components/Logo.jsx` (cabeçalho, rodapé e tampa do notebook) e, separado, em `public/favicon.svg`.
-- **Animações 3D:** em CSS, sem biblioteca. O notebook (usado no topo e no Sobre) está em `src/components/Laptop.jsx`, os cubos em `Cube.jsx`, a faixa corrida em `Marquee.jsx`, o fundo em `Background.jsx` e a inclinação com o mouse em `src/hooks/useTilt.js`. Quem pede menos movimento no sistema vê tudo parado.
+- **Animações 3D:** em CSS, sem biblioteca. O notebook (usado no topo e no Sobre) está em `src/components/Laptop.jsx`, os cubos em `Cube.jsx`, a faixa corrida em `Marquee.jsx`, o fundo em `Background.jsx` e os efeitos do mouse em `src/hooks/useMouseEffects.js`. Quem pede menos movimento no sistema vê tudo parado.
 - **Tema claro/escuro:** segue o sistema de quem visita até a pessoa escolher pelo botão do cabeçalho; a escolha fica salva no navegador (`src/hooks/useTheme.js`).
 - **Vídeos:** automáticos. O build busca os 4 últimos vídeos longos do canal (sem Shorts e lives), e o workflow roda de hora em hora. As palavras que definem as tags ficam em `plugins/youtube-videos.js`. A lista de `src/data/videos.js` é só a reserva para quando o YouTube não responde.
   - Se o repositório ficar 60 dias sem atividade, o GitHub desativa o agendamento. Reative na aba **Actions**.
+- **Inscritos:** automático, lido da página do canal no mesmo build dos vídeos. Se o YouTube não responder, o contador não aparece até o próximo build.
 - **Itens do setup:** `src/data/setup.js`, com foto, nome, descrição e link de afiliado do Mercado Livre.
 - **Guia em PDF:** `src/data/guide.js`, com o link de pagamento (`checkoutUrl`), o preço e os textos. Sem o link, o botão mostra "Em breve". Não coloque o PDF no repositório: ele ficaria aberto para qualquer um baixar.
 - **Wallpapers:** a galeria abre em `#wallpapers`. Para adicionar um, coloque a imagem original em `public/wallpapers/`, uma miniatura `.webp` de 800 px de largura em `src/assets/wallpapers/` e os dados em `src/data/wallpapers.js`.

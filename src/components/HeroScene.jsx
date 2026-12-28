@@ -13,7 +13,7 @@ function CursorTag({ className, children }) {
   )
 }
 
-// Cena 3D do início. A inclinação segue o mouse por --px e --py (hooks/useTilt.js).
+// Cena 3D do início. A inclinação segue o mouse por --px e --py (hooks/useMouseEffects.js).
 export default function HeroScene() {
   return (
     <div className="scene">

@@ -1,3 +1,4 @@
+import { subscribers } from '../data/channel.js'
 import { folders, normalize } from './files.js'
 
 const HOME = '/home/visitante'
@@ -143,6 +144,7 @@ const commands = {
           ['SO', '500 Lab Linux (no navegador)'],
           ['Shell', 'bash de laboratório'],
           ['Tema', theme],
+          ...(subscribers ? [['Inscritos', subscribers]] : []),
           ['Vídeos', `${folders.videos.files.length} mais recentes`],
           ['Wallpapers', String(folders.wallpapers.files.length)],
         ].map(([name, about]) => ({ type: 'help', name, about })),

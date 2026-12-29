@@ -105,7 +105,7 @@ async function fetchVideos() {
 export const parseSubscribers = (html) =>
   html.match(/"([\d.,]+(?:\s(?:mil|mi|bi))?)(?:\sde)?\sinscritos?\b/)?.[1].replace(/\s/g, ' ') ?? ''
 
-async function fetchSubscribers() {
+export async function fetchSubscribers() {
   const response = await fetch(`https://www.youtube.com/channel/${CHANNEL_ID}?hl=pt-BR`, {
     headers: { 'Accept-Language': 'pt-BR' },
     signal: AbortSignal.timeout(TIMEOUT),

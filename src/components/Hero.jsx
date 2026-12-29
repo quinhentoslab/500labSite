@@ -1,10 +1,11 @@
 import ExternalLink from './ExternalLink.jsx'
 import Icon from './Icon.jsx'
 import HeroScene from './HeroScene.jsx'
-import { subscribers, subscribersLabel } from '../data/channel.js'
 import { YOUTUBE } from '../data/links.js'
+import { useSubscribers } from '../hooks/useSubscribers.js'
 
 export default function Hero() {
+  const subscribers = useSubscribers()
   return (
     <section id="inicio" className="hero">
       <div className="hero-text">
@@ -25,7 +26,7 @@ export default function Hero() {
           <ExternalLink href={YOUTUBE} className="subscribers a-up d4">
             <span className="subscribers-icon"><Icon name="youtube" size={24} /></span>
             <strong>{subscribers}</strong>
-            <span>{subscribersLabel}</span>
+            <span>{subscribers === '1' ? 'inscrito no canal' : 'inscritos no canal'}</span>
           </ExternalLink>
         )}
       </div>

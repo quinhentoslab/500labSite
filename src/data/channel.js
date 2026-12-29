@@ -13,17 +13,35 @@ export function onSubscribersChange(listener) {
   return () => listeners.delete(listener)
 }
 
+const INTERVAL = 30_000 // igual ao cache de api/subscribers.js
+let timer
+
 async function updateSubscribers() {
+  clearTimeout(timer)
   try {
     const response = await fetch('/api/subscribers')
-    if (!response.ok) return
-    const current = (await response.json()).subscribers
-    if (!current || current === subscribers) return
-    subscribers = current
-    listeners.forEach((listener) => listener())
+    // Aqui a função não existe: fica o número do build, sem tentar de novo
+    if (response.status === 404 || response.headers.get('content-type')?.includes('text/html')) {
+      document.removeEventListener('visibilitychange', onVisibilityChange)
+      return
+    }
+    const current = response.ok && (await response.json()).subscribers
+    if (current && current !== subscribers) {
+      subscribers = current
+      listeners.forEach((listener) => listener())
+    }
   } catch {
-    // Sem a função ou sem rede: continua o número do build
+    // Sem rede: mantém o número e tenta na próxima vez
   }
+  clearTimeout(timer)
+  if (!document.hidden) timer = setTimeout(updateSubscribers, INTERVAL)
 }
 
+// Aba em segundo plano não consulta nada; ao voltar, atualiza na hora
+function onVisibilityChange() {
+  if (document.hidden) clearTimeout(timer)
+  else updateSubscribers()
+}
+
+document.addEventListener('visibilitychange', onVisibilityChange)
 updateSubscribers()
